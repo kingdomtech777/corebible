@@ -12,3 +12,9 @@ data/build-bsb/
 __pycache__/
 *.pyc
 keys.demo/
+corebible-v*.zip
+corebible-v*.bundle
+SHA256SUMS
+*.tar.gz
+*.tar.gz.sha256
+test/artifacts/render-live*.png
