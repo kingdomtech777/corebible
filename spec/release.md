@@ -19,7 +19,7 @@ comes from publishing the key fingerprint through an independent channel.
   "dictionary": "14205f42…",
   "prior": "ad312c04…",
   "source": "428318b1…",
-  "keyId": "bdcc6342…"
+  "keyId": "aff0101b…"
 }
 ```
 
@@ -121,7 +121,7 @@ possible; they do not replace them.
 manifestRoot  a934631eb59d081de2f3f7033c6eb609ff1cf78cfbfa7c98140539e17bd6be34
 textRoot      d0430155d3028809a2e4f7334c8c228ea061709de2a7b674ad9f12618f738539
 rendererRoot  325369155b4bc504aa73375fa8b38086d91162798c4b33296934f177a7d3b7b0
-keyId         bdcc6342742e121f7d5d83a9284683c5da3819b836e9bb37a58dab4788389886
+keyId         aff0101bca9b7ad18c568c745e7a64085be93d7bd100e575c51381da229405de
 ```
 
 This key is a project demo key. For a public archive, generate a dedicated key,

@@ -23,7 +23,7 @@ manifest records the licence of each layer; this file records the attributions.
 ## Release signing
 
 The release attestation uses an ECDSA P-256 key. The demo public-key fingerprint
-is `bdcc6342742e121f7d5d83a9284683c5da3819b836e9bb37a58dab4788389886`. The
+is `aff0101bca9b7ad18c568c745e7a64085be93d7bd100e575c51381da229405de`. The
 private key is kept outside the repository in `keys/` and is not distributed.
 For a public archive, generate a dedicated key, protect it offline, and publish
 its fingerprint through a channel independent of the hosting site (DNS, HTTPS

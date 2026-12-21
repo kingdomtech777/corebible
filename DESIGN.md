@@ -389,7 +389,7 @@ signed release notes, a printed seed, or a timestamp. The hosting URL is not the
 trust root. See `spec/release.md`.
 
 The private key lives in `keys/` (gitignored) and is never distributed. The demo
-release uses key `bdcc6342…`; a real publication should use a dedicated,
+release uses key `aff0101b…`; a real publication should use a dedicated,
 offline-protected key.
 
 ### 10.4 Editions

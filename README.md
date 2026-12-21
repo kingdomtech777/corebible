@@ -147,7 +147,7 @@ A malicious host can serve a modified renderer that lies about verification;
 compare the displayed fingerprint with the out-of-band value, or verify the
 `site/` files independently. See `spec/release.md`.
 
-The current demo key fingerprint is `bdcc6342…`. The private key lives in
+The current demo key fingerprint is `aff0101b…`. The private key lives in
 `keys/` (gitignored) and is not distributed.
 
 ## Verification chain

@@ -11,7 +11,7 @@ keys, tokens or unreleased vulnerabilities in a public issue.
 The v1.0 demo release is signed with ECDSA P-256:
 
 ```
-keyId (SHA-256 of SPKI): bdcc6342742e121f7d5d83a9284683c5da3819b836e9bb37a58dab4788389886
+keyId (SHA-256 of SPKI): aff0101bca9b7ad18c568c745e7a64085be93d7bd100e575c51381da229405de
 ```
 
 The private key is stored outside the repository in `keys/` and is never

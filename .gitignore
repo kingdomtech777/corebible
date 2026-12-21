@@ -11,3 +11,4 @@ data/build-bsb/
 .env
 __pycache__/
 *.pyc
+keys.demo/
