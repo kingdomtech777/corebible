@@ -600,3 +600,61 @@ source and the reference text.
 
 What it does not claim: it is not a manuscript collation, not a complete study
 app, and not permanent unless people keep pinning and mirroring it.
+
+---
+
+## 14. Plain-English glossary
+
+- **Hash / fingerprint** — a short fixed-length code calculated from a file. If
+  one byte changes, the hash changes. SHA-256 is the one used here.
+- **Root** — a hash that represents a whole collection. `textRoot` represents all
+  66 books; `manifestRoot` represents the entire archive index.
+- **Manifest** — the JSON index that lists every book, layer, hash and CID.
+- **CID** — Content Identifier, the IPFS address of a file or folder. It is
+  derived from the content, so the same bytes always get the same CID.
+- **IPFS** — a distributed file system addressed by content rather than by a
+  server name.
+- **Pinning** — asking an IPFS node or service to keep a CID stored. A CID does
+  not stay available automatically.
+- **Gateway** — an HTTP website that serves IPFS content, e.g.
+  `https://ipfs.io/ipfs/<CID>/`.
+- **Signature** — a cryptographic stamp made with a private key. Anyone with the
+  matching public key can check that the release was signed by that key.
+- **keyId** — the fingerprint of the public key. This is the value you publish
+  out-of-band so users know which key to trust.
+- **Repository** — the git project folder; GitHub hosts a copy.
+- **Release asset** — a file attached to a GitHub release, such as the site zip.
+
+## 15. First 15 minutes (fast path)
+
+```bash
+cd /home/mark/Projects/corebible
+
+# 1. Rebuild and verify locally
+npm run fetch:bsb
+npm run extract
+npm run lexicon
+npm run build
+npm run package:site
+npm test
+npm run verify
+npm run verify:release
+
+# 2. Create the GitHub repo (after `gh auth login`)
+gh repo create corebible --public --source=. --remote=origin --push
+git push origin v1.0.0
+
+# 3. Create the release assets
+zip -r corebible-site-v1.0.0.zip site
+zip -r corebible-data-v1.0.0.zip dist
+sha256sum corebible-site-v1.0.0.zip corebible-data-v1.0.0.zip > SHA256SUMS
+gh release create v1.0.0 corebible-site-v1.0.0.zip corebible-data-v1.0.0.zip SHA256SUMS \
+  dist/manifest.json dist/release.json dist/release.txt dist/seed.json dist/seed.txt \
+  --title "CoreBible v1.0.0 — Berean Standard Bible" --notes-file RELEASE_NOTES.md
+
+# 4. IPFS (after installing/running Kubo)
+npm run publish:check
+npm run publish:pin
+ipfs add -r --cid-version=1 --pin=true site
+# copy the final directory CID, then pin it remotely as described in §7.
+```
