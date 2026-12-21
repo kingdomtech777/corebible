@@ -1,0 +1,98 @@
+# Offline rebuild of CoreBible {{VERSION}}
+
+This rebuild uses only the files in this bundle and the tagged source code. It
+needs no network access and no source download step.
+
+Requirements: Node.js 20 or later, Python 3.12 or later, `unzip`.
+
+## 1. Get the tagged code
+
+```bash
+git clone https://github.com/kingdomtech777/corebible.git
+cd corebible
+git checkout v{{VERSION}}
+```
+
+## 2. Unpack this bundle next to the checkout
+
+```bash
+unzip corebible-sources-v{{VERSION}}.zip
+```
+
+The rest of these commands assume `corebible-sources-v{{VERSION}}/` is a sibling
+of the checkout directory, or that you adjust the paths.
+
+## 3. Put the raw inputs at the paths the build expects
+
+Run from the `corebible` checkout:
+
+```bash
+mkdir -p data/source/bsb
+cp ../corebible-sources-v{{VERSION}}/source/BSB_strongs_usj.zip data/source/bsb/
+cp ../corebible-sources-v{{VERSION}}/source/tbesg.txt data/source/
+cp ../corebible-sources-v{{VERSION}}/source/hebrewstrong.xml data/source/
+```
+
+## 4. Extract, build and verify
+
+```bash
+npm run extract
+npm run lexicon
+npm run build
+npm run package:site
+npm run verify
+```
+
+`npm run verify` decodes all 66 shards and checks every artifact. A fresh
+rebuild has no `dist/release.json`, so it reports `unsigned`; that is expected.
+The data itself is fully verified.
+
+## 5. Compare the roots with the published release
+
+```bash
+node -e 'const fs=require("fs"); const m=JSON.parse(fs.readFileSync("dist/manifest.json","utf8")); console.log("manifestRoot", m.root); console.log("textRoot", m.canonical.textRoot);'
+```
+
+Expected values for {{VERSION}}:
+
+```
+manifestRoot  {{MANIFEST_ROOT}}
+textRoot      {{TEXT_ROOT}}
+```
+
+The `textRoot` is independent of the codec and must always match. The
+`manifestRoot` also covers the renderer files, so it must match when rebuilding
+from this exact tag.
+
+## 6. Audit the derived files directly
+
+```bash
+cd ../corebible-sources-v{{VERSION}}
+sha256sum -c SHA256SUMS
+```
+
+This checks the raw inputs and every derived file, including
+`derived/canonical.txt` with SHA-256 `{{CANONICAL_SHA}}`.
+
+To compare the rebuild's canonical text with the bundled copy:
+
+```bash
+cmp derived/canonical.txt ../corebible/data/build-bsb/canonical.txt
+```
+
+## 7. Verify the published signature, if you have the release assets
+
+Copy `release.json` from the GitHub release into `dist/`, then run:
+
+```bash
+cd ../corebible
+cp /path/to/release.json dist/
+npm run verify:release
+```
+
+The signature is over the published descriptor, so it verifies only when the
+rebuilt manifest and renderer hashes match the published roots.
+
+The private key is not in this bundle. A rebuild can reproduce the archive and
+its hashes, but not the signature itself; verifying the published signature is
+the correct operation.

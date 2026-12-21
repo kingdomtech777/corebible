@@ -13,6 +13,7 @@ __pycache__/
 *.pyc
 keys.demo/
 corebible-v*.zip
+corebible-sources-v*.zip
 corebible-v*.bundle
 SHA256SUMS
 *.tar.gz

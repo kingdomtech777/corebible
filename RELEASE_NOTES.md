@@ -28,6 +28,10 @@ client-only browser renderer and a signed release.
   (`#GEN/2`), a Strong's panel, and a Copy link button.
 - ECDSA P-256 signed release over the manifest, text root, renderer root,
   dictionary/prior/source hashes and the public-key fingerprint.
+- An offline source bundle, `corebible-sources-v1.0.1.zip` (10,798,877 bytes),
+  containing the exact pinned BSB, TBESG and HebrewStrong inputs plus the
+  derived canonical text, annotations, book metadata and lexicon. It supports a
+  network-free rebuild that reproduces the published roots; see `REBUILD.md`.
 
 ## Roots
 
@@ -90,6 +94,8 @@ prior and the signed release. `npm test` runs 17 tests.
 - `corebible-site-v1.0.1.zip` — self-contained static/IPFS site.
 - `corebible-data-v1.0.1.zip` — manifest, dictionary, prior, shards, layers,
   release and seed.
+- `corebible-sources-v1.0.1.zip` — pinned raw sources, derived audit files,
+  provenance, checksums and offline rebuild instructions.
 - `manifest.json`, `release.json`, `release.txt`, `seed.json`, `seed.txt`.
 - `SHA256SUMS`.
 - `release.json.ots` — OpenTimestamps proof, once stamped.

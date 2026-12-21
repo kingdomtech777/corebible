@@ -1,0 +1,41 @@
+# CoreBible {{VERSION}} source bundle
+
+This bundle contains the exact pinned inputs used to build the CoreBible
+{{VERSION}} archive, together with the derived extraction files needed to audit
+that build without trusting any server.
+
+## Contents
+
+- `SOURCES.md` — origin, licence, SHA-256 and role of every file.
+- `REBUILD.md` — step-by-step offline rebuild and root comparison.
+- `bundle.json` — machine-readable description of this bundle.
+- `source/` — raw pinned inputs:
+  - `BSB_strongs_usj.zip` — Berean Standard Bible 5.24 (CC0).
+  - `tbesg.txt` — STEPBible TBESG Greek lexicon (CC BY 4.0).
+  - `hebrewstrong.xml` — Open Scriptures HebrewStrong (CC BY 4.0).
+- `derived/` — files produced from those inputs by the tagged build:
+  canonical text, annotations, book metadata, lexicon and extraction report.
+- `SHA256SUMS` — checksums for every other file in this bundle.
+
+## Expected archive roots
+
+```
+manifestRoot  {{MANIFEST_ROOT}}
+textRoot      {{TEXT_ROOT}}
+rendererRoot  {{RENDERER_ROOT}}
+keyId         {{KEY_ID}}
+```
+
+The private signing key is **not** included and cannot be recovered from this
+bundle. The published signature can be checked with `release.json` and
+`corebible.pub` from the corresponding GitHub release.
+
+## Licence
+
+- BSB text and its Strong's tagging: CC0 1.0 / public domain.
+- STEPBible TBESG: CC BY 4.0, attribution preserved in `SOURCES.md`.
+- Open Scriptures HebrewStrong: CC BY 4.0, attribution preserved in `SOURCES.md`.
+- CoreBible code and build scripts: MIT.
+- CoreBible specifications and documentation: CC0.
+
+See `SOURCES.md` for the full attribution text.

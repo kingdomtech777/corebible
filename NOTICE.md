@@ -92,6 +92,13 @@ by the legacy `npm run build:kjv` target under `dist/kjv/`.
 
 This is general information, not legal advice.
 
+## Source bundle
+
+`corebible-sources-v1.0.1.zip` redistributes the pinned BSB, STEPBible TBESG
+and Open Scriptures HebrewStrong inputs so the archive can be rebuilt offline.
+Their licences and attributions are those recorded above and repeated in the
+bundle's `SOURCES.md`. The private signing key is not included.
+
 ## CoreBible code and specifications
 
 - Code: MIT (`LICENSE`).

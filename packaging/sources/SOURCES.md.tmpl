@@ -1,0 +1,83 @@
+# Sources in the CoreBible {{VERSION}} bundle
+
+Every raw input below is byte-for-byte the file used by the tagged build. The
+build refuses to run if a downloaded file differs in size or SHA-256, so these
+hashes are the pin, not the URL.
+
+## Raw inputs
+
+### `source/BSB_strongs_usj.zip`
+
+| Field | Value |
+|---|---|
+| Text | Berean Standard Bible 5.24 |
+| Origin | https://github.com/BSB-publishing/bsb2usfm/releases/download/v5.24/BSB_strongs_usj.zip |
+| Pin | release tag `v5.24` |
+| SHA-256 | `{{BSB_SHA}}` |
+| Bytes | {{BSB_BYTES}} |
+| Licence | CC0 1.0 / public domain (dedicated 30 April 2023) |
+| Role | Canonical verse text, Strong's spans, supplied-word spans, words-of-Christ spans |
+
+### `source/tbesg.txt`
+
+| Field | Value |
+|---|---|
+| Text | STEPBible TBESG — Translators Brief lexicon of Extended Strong's for Greek |
+| Origin | https://github.com/STEPBible/STEPBible-Data |
+| Pin | commit `5de0a47f35f0fc13dfe1430d104e5db8a4285f9c` |
+| SHA-256 | `{{TBESG_SHA}}` |
+| Bytes | {{TBESG_BYTES}} |
+| Licence | CC BY 4.0 |
+| Attribution | Data created by STEPBible.org based on work at Tyndale House Cambridge (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Source: https://github.com/STEPBible/STEPBible-Data |
+| Role | Greek Strong's definitions in the lexicon layer |
+
+### `source/hebrewstrong.xml`
+
+| Field | Value |
+|---|---|
+| Text | Open Scriptures HebrewStrong |
+| Origin | https://github.com/openscriptures/HebrewLexicon |
+| Pin | commit `21c9add13bc727d3a951361778e97e3ff7afd1ce` |
+| SHA-256 | `{{HEBREW_SHA}}` |
+| Bytes | {{HEBREW_BYTES}} |
+| Licence | CC BY 4.0; the underlying Strong's Hebrew dictionary is public domain |
+| Attribution | Strong's Hebrew dictionary digitization by the Open Scriptures Hebrew Bible Project (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/); the underlying Strong's text is public domain. Source: https://github.com/openscriptures/HebrewLexicon |
+| Role | Hebrew Strong's definitions in the lexicon layer |
+
+## Derived files
+
+These files are outputs of the tagged extraction and lexicon scripts. They are
+included so the canonical text, annotations and lexicon can be audited directly,
+without first running the codec.
+
+| File | SHA-256 | Bytes | Produced by |
+|---|---|---:|---|
+| `derived/canonical.txt` | `{{CANONICAL_SHA}}` | {{CANONICAL_BYTES}} | `python3 -I tools/extract_bsb.py` |
+| `derived/annotations.jsonl` | `{{ANNOTATIONS_SHA}}` | {{ANNOTATIONS_BYTES}} | `python3 -I tools/extract_bsb.py` |
+| `derived/books.json` | `{{BOOKS_SHA}}` | {{BOOKS_BYTES}} | `python3 -I tools/extract_bsb.py` |
+| `derived/lexicon.json` | `{{LEXICON_SHA}}` | {{LEXICON_BYTES}} | `python3 -I tools/build_lexicon.py` |
+| `derived/extract-report.json` | `{{REPORT_SHA}}` | {{REPORT_BYTES}} | `python3 -I tools/extract_bsb.py` |
+
+The canonical text is the exact input to the `textRoot` Merkle tree:
+
+```
+textRoot  {{TEXT_ROOT}}
+```
+
+## Not included
+
+- The legacy KJV sources and tooling; the core archive is BSB-only.
+- The private ECDSA signing key. Signatures are reproducible only with the
+  private key, which is deliberately not distributed.
+- The compressed book shards, annotations layers and site; those are in
+  `corebible-data-{{VERSION}}.zip` and `corebible-site-{{VERSION}}.zip`.
+
+## Licence summary
+
+- BSB: CC0 1.0 / public domain.
+- TBESG: CC BY 4.0, with the attribution above.
+- HebrewStrong: CC BY 4.0, with the attribution above.
+- Build scripts: MIT. Specifications and documentation: CC0.
+
+If you redistribute this bundle or a derived lexicon, keep the attribution
+strings above. The BSB name is not used for modified texts.

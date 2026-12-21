@@ -296,13 +296,14 @@ https://<YOUR_GITHUB_USERNAME>.github.io/corebible/
 cd /home/mark/Projects/corebible
 npm run build
 npm run package:site
+npm run package:sources
 npm test
 npm run verify
 npm run verify:release
 
 zip -r corebible-site-v1.0.1.zip site
 zip -r corebible-data-v1.0.1.zip dist
-sha256sum corebible-site-v1.0.1.zip corebible-data-v1.0.1.zip > SHA256SUMS
+sha256sum corebible-site-v1.0.1.zip corebible-data-v1.0.1.zip corebible-sources-v1.0.1.zip > SHA256SUMS
 ```
 
 Create the release:
@@ -311,6 +312,7 @@ Create the release:
 gh release create v1.0.1 \
   corebible-site-v1.0.1.zip \
   corebible-data-v1.0.1.zip \
+  corebible-sources-v1.0.1.zip \
   SHA256SUMS \
   dist/manifest.json \
   dist/release.json \
@@ -647,8 +649,9 @@ git push origin v1.0.1
 # 3. Create the release assets
 zip -r corebible-site-v1.0.1.zip site
 zip -r corebible-data-v1.0.1.zip dist
-sha256sum corebible-site-v1.0.1.zip corebible-data-v1.0.1.zip > SHA256SUMS
-gh release create v1.0.1 corebible-site-v1.0.1.zip corebible-data-v1.0.1.zip SHA256SUMS \
+npm run package:sources
+sha256sum corebible-site-v1.0.1.zip corebible-data-v1.0.1.zip corebible-sources-v1.0.1.zip > SHA256SUMS
+gh release create v1.0.1 corebible-site-v1.0.1.zip corebible-data-v1.0.1.zip corebible-sources-v1.0.1.zip SHA256SUMS \
   dist/manifest.json dist/release.json dist/release.txt dist/seed.json dist/seed.txt \
   --title "CoreBible v1.0.1 — Berean Standard Bible" --notes-file RELEASE_NOTES.md
 

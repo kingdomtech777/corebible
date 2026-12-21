@@ -4,7 +4,7 @@ An immutable, verifiable, compressed Bible archive that renders entirely in the 
 
 **Core edition: Berean Standard Bible (BSB)** — public domain/CC0 worldwide, 66 books, 1,189 chapters, 31,086 verses. Strong's-tagged, content-addressed, and verified before a word is displayed. The KJV tooling is retained as a legacy build but is no longer the core.
 
-**Launching v1.0:** see [`LAUNCH.md`](LAUNCH.md) for the complete GitHub, IPFS, signing, permanence and verification steps. Current release notes: [`RELEASE_NOTES.md`](RELEASE_NOTES.md) (v1.0.1).
+**Launching v1.0:** see [`LAUNCH.md`](LAUNCH.md) for the complete GitHub, IPFS, signing, permanence and verification steps. Current release notes: [`RELEASE_NOTES.md`](RELEASE_NOTES.md) (v1.0.1). For a network-free rebuild from pinned sources, see [`REBUILD.md`](REBUILD.md).
 
 ## The archive
 
@@ -93,7 +93,7 @@ The renderer also shows one chapter at a time, with a Chapter selector and previ
 
 ## Distribution and IPFS
 
-Right now this is a **local build**. Nothing has been uploaded or pinned; `publish:check` reports `ipfsAvailable: false` and writes `dist/pin-report.json` with the exact pin commands.
+The signed site and release are live on GitHub Pages and GitHub Releases. IPFS publication is not yet pinned; `publish:check` reports `ipfsAvailable: false` and writes `dist/pin-report.json` with the exact pin commands.
 
 The data is plain static files, so the viewing side needs no Node/npm — only a static HTTP server or an IPFS gateway:
 
@@ -119,6 +119,8 @@ For IPFS:
    ```
 
 The per-artifact CIDs are raw-block CIDs of the compressed files; the site directory CID is a UnixFS directory containing the renderer and data. The renderer verifies the manifest and every shard regardless of which gateway serves them.
+
+**Offline rebuild:** the release includes `corebible-sources-v1.0.1.zip`, containing the exact pinned BSB, TBESG and HebrewStrong inputs plus the derived canonical text, annotations and lexicon. It allows a network-free rebuild that reproduces the published roots. See [`REBUILD.md`](REBUILD.md).
 
 ## Signing and the trust anchor
 

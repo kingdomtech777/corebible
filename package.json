@@ -25,6 +25,7 @@
     "lexicon:kjv": "python3 -I tools/build_lexicon.py --annotations data/build/annotations.jsonl --books all --out data/build/lexicon.json",
     "publish:check:kjv": "node tools/publish.mjs --check --dist=dist/kjv",
     "package:site": "node tools/package_site.mjs",
+    "package:sources": "python3 -I tools/package_sources.py",
     "inspect": "node tools/inspect.mjs",
     "sign:init": "node tools/sign_release.mjs --init",
     "sign": "node tools/sign_release.mjs",
