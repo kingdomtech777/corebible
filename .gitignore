@@ -1,0 +1,13 @@
+node_modules/
+data/source/
+data/build/
+dist/
+*.log
+.DS_Store
+site/
+keys/
+data/build-bsb/
+*.zip
+.env
+__pycache__/
+*.pyc

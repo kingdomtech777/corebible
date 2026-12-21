@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch pinned sources (BSB + lexicons)
+        run: python3 tools/fetch_source.py --no-kjv
+      - name: Extract BSB
+        run: npm run extract
+      - name: Build lexicon
+        run: npm run lexicon
+      - name: Build archive
+        run: npm run build
+      - name: Package site (stages committed release)
+        run: npm run package:site
+      - name: Run tests
+        run: npm test
+      - name: Verify data and signed release
+        run: npm run verify
+      - name: Verify release signature
+        run: npm run verify:release
+      - name: Upload site
+        uses: actions/upload-artifact@v4
+        with:
+          name: corebible-site
+          path: site
+          if-no-files-found: error

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>CoreBible — verified Bible</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div>
+      <h1>CoreBible</h1>
+      <p class="tagline">A content-addressed Bible text. Every byte is checked before it is shown.</p>
+    </div>
+    <div id="status" class="status status-pending" role="status" aria-live="polite">Loading and verifying…</div>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Reading controls">
+      <label>Edition
+        <select id="edition">
+          <option value="kjv">King James Version</option>
+        </select>
+      </label>
+      <label>Book
+        <select id="book"></select>
+      </label>
+      <label>Chapter
+        <select id="chapter"></select>
+      </label>
+      <span class="chapter-nav">
+        <button id="prev-chapter" type="button" aria-label="Previous chapter">←</button>
+        <button id="next-chapter" type="button" aria-label="Next chapter">→</button>
+      </span>
+      <button id="copy-link" class="copy-link" type="button">Copy link</button>
+      <label><input type="checkbox" id="opt-strongs" checked> Strong’s</label>
+      <label><input type="checkbox" id="opt-italics" checked> Supplied words</label>
+      <label><input type="checkbox" id="opt-red" checked> Red letter</label>
+      <label><input type="checkbox" id="opt-par" checked> Paragraph marks</label>
+    </section>
+
+    <h2 id="chapter-heading" class="chapter-heading"></h2>
+
+    <article id="reader" class="reader" aria-live="polite">
+      <p class="placeholder">Verifying the archive…</p>
+    </article>
+
+    <details class="details">
+      <summary>Verified hashes and sizes</summary>
+      <pre id="hashes"></pre>
+    </details>
+
+    <dialog id="strong-dialog" class="strong-dialog" aria-labelledby="strong-number">
+      <form method="dialog" class="strong-close-form">
+        <button class="strong-close" aria-label="Close">×</button>
+      </form>
+      <p class="strong-kicker">Strong’s tag</p>
+      <h2 id="strong-number" class="strong-number"></h2>
+      <p id="strong-original" class="strong-original"></p>
+      <p id="strong-morph" class="strong-morph"></p>
+      <p id="strong-phrase" class="strong-phrase"></p>
+      <div id="strong-entries" class="strong-entries"></div>
+      <p id="strong-source" class="strong-source"></p>
+      <p id="strong-note" class="strong-note">Tagged data from the Berean Standard Bible (CC0). Definitions from STEPBible TBESG (Greek) and Open Scriptures HebrewStrong (Hebrew), both CC BY 4.0; the scripture text and its textRoot are unchanged.</p>
+    </dialog>
+  </main>
+
+  <noscript><p class="error">CoreBible needs JavaScript to verify and decode the archive.</p></noscript>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

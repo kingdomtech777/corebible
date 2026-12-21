@@ -1,0 +1,84 @@
+# CoreBible v1.0.0 — Berean Standard Bible
+
+Released: 2026-12-21
+
+CoreBible v1.0 is a complete, content-addressed, verifiable BSB archive with a
+client-only browser renderer and a signed release.
+
+## What is included
+
+- BSB 5.24, 66 books, 1,189 chapters, 31,086 verses (16 critical-text omissions).
+- 16,040-token shared dictionary and a 2,048-context shared prior.
+- 66 independently decodable book shards, 66 annotation layers, and a 13,760-entry
+  Greek/Hebrew lexicon layer.
+- Standard original Strong's numbers (no extended/suffix forms), with definitions
+  from STEPBible TBESG and Open Scriptures HebrewStrong (CC BY 4.0).
+- Client-only renderer with verify-before-render, chapter navigation, deep links
+  (`#GEN/2`), a Strong's panel, and a Copy link button.
+- ECDSA P-256 signed release over the manifest, text root, renderer root,
+  dictionary/prior/source hashes and the public-key fingerprint.
+
+## Roots
+
+```
+manifestRoot  a934631eb59d081de2f3f7033c6eb609ff1cf78cfbfa7c98140539e17bd6be34
+textRoot      d0430155d3028809a2e4f7334c8c228ea061709de2a7b674ad9f12618f738539
+rendererRoot  325369155b4bc504aa73375fa8b38086d91162798c4b33296934f177a7d3b7b0
+keyId         bdcc6342742e121f7d5d83a9284683c5da3819b836e9bb37a58dab4788389886
+```
+
+## Sizes
+
+| Artifact | Bytes |
+|---|---:|
+| Book shards | 804,496 |
+| Dictionary (gzip) | 77,028 |
+| Shared prior (gzip) | 10,607 |
+| Manifest | 53,694 |
+| Text core | 945,825 |
+| 66 annotation layers (gzip) | 1,711,837 |
+| Lexicon, 13,760 entries (gzip) | 1,325,557 |
+| Full study archive | 3,983,219 |
+| Packaged site (153 files) | 4,108,179 |
+
+## Verification
+
+```bash
+npm run fetch:bsb
+npm run extract
+npm run lexicon
+npm run build
+npm run package:site
+npm test
+npm run verify
+npm run verify:release
+```
+
+`npm run verify` checks 550 conditions, including every shard, layer, the shared
+prior and the signed release. `npm test` runs 17 tests.
+
+## Licence
+
+- Code: MIT (`LICENSE`).
+- Specifications and documentation: CC0 (`LICENSE-SPECS`).
+- BSB text and Strong's tagging: CC0/public domain (dedicated 30 April 2023).
+- STEPBible TBESG and Open Scriptures HebrewStrong: CC BY 4.0.
+- KJV legacy tooling: see `NOTICE.md`; not part of the core.
+
+## Known limitations
+
+- One BSB edition, not a manuscript collation.
+- The release key is a project demo key; rotate it for a formal publication.
+- The text core is 2.4% smaller than `xz`; the main gains are independent book
+  shards, hash verification and a client-only renderer.
+- Per-chapter independent fetching is not implemented; chapters are a view over
+  a verified book shard.
+
+## Assets
+
+- `corebible-site-v1.0.0.zip` — self-contained static/IPFS site.
+- `corebible-data-v1.0.0.zip` — manifest, dictionary, prior, shards, layers,
+  release and seed.
+- `manifest.json`, `release.json`, `release.txt`, `seed.json`, `seed.txt`.
+- `SHA256SUMS`.
+- `release.json.ots` — OpenTimestamps proof, once stamped.

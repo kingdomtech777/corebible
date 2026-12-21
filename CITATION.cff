@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: CoreBible v1.0.0 — Berean Standard Bible
+message: If you use this archive, please cite the release and its roots.
+type: software
+authors:
+  - name: CoreBible contributors
+version: 1.0.0
+date-released: 2026-12-21
+license: MIT
+repository-code: "https://github.com/YOUR-GITHUB-USERNAME/corebible"
+url: "https://github.com/YOUR-GITHUB-USERNAME/corebible"
+abstract: >-
+  A reproducible, content-addressed archive of the Berean Standard Bible with
+  independently verifiable book shards, a Merkle text root, separate Strong's
+  and lexicon layers, a signed release, and a dependency-free browser renderer.
+keywords:
+  - Bible
+  - Berean Standard Bible
+  - content addressing
+  - IPFS
+  - verification
+  - digital preservation

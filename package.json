@@ -1,0 +1,37 @@
+{
+  "name": "corebible",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A content-addressed, verifiable, compressed Berean Standard Bible archive with a client-only renderer",
+  "type": "module",
+  "scripts": {
+    "fetch": "python3 -I tools/fetch_source.py",
+    "extract": "python3 -I tools/extract_bsb.py",
+    "lexicon": "python3 -I tools/build_lexicon.py --annotations data/build-bsb/annotations.jsonl --books all --out data/build-bsb/lexicon.json",
+    "build": "node tools/build_bsb.mjs",
+    "bench": "node tools/bench.mjs",
+    "verify": "node tools/verify.mjs",
+    "publish:check": "node tools/publish.mjs --check",
+    "publish:pin": "node tools/publish.mjs --pin",
+    "test": "node --test",
+    "serve": "node tools/serve.mjs",
+    "extract:bsb": "python3 -I tools/extract_bsb.py",
+    "lexicon:bsb": "python3 -I tools/build_lexicon.py --annotations data/build-bsb/annotations.jsonl --books all --out data/build-bsb/lexicon.json",
+    "build:bsb": "node tools/build_bsb.mjs",
+    "verify:bsb": "node tools/verify.mjs",
+    "build:kjv": "node tools/build.mjs",
+    "verify:kjv": "node tools/verify.mjs dist/kjv data/build/canonical.txt",
+    "extract:kjv": "python3 -I tools/extract_osis.py",
+    "lexicon:kjv": "python3 -I tools/build_lexicon.py --annotations data/build/annotations.jsonl --books all --out data/build/lexicon.json",
+    "publish:check:kjv": "node tools/publish.mjs --check --dist=dist/kjv",
+    "package:site": "node tools/package_site.mjs",
+    "inspect": "node tools/inspect.mjs",
+    "sign:init": "node tools/sign_release.mjs --init",
+    "sign": "node tools/sign_release.mjs",
+    "verify:release": "node tools/sign_release.mjs --verify",
+    "fetch:bsb": "python3 -I tools/fetch_source.py --no-kjv"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

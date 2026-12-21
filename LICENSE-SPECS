@@ -1,0 +1,15 @@
+CC0 1.0 Universal — Public Domain Dedication
+
+To the extent possible under law, the CoreBible contributors have waived all
+copyright and related rights to the specifications and documentation in this
+repository (the `spec/` directory, `DESIGN.md`, `README.md`, `LAUNCH.md` and
+the other explanatory documents).
+
+You may copy, modify, distribute and use them for any purpose without
+attribution.
+
+Full text: https://creativecommons.org/publicdomain/zero/1.0/
+
+This dedication does not apply to third-party scripture, annotation or lexicon
+data. Those layers carry their own licences, recorded in `NOTICE.md` and in the
+archive manifest. The code is licensed under the MIT License in `LICENSE`.
