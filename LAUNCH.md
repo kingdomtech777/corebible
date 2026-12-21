@@ -404,6 +404,12 @@ Pinning the site directory also keeps its child blocks. Use a second provider
 (Filebase, Storacha/web3.storage, Lighthouse) as well; one provider is not
 permanence.
 
+**Pinata Free note:** Pinata Free does not include pin-by-CID, and its
+`*.mypinata.cloud` gateway will not serve HTML. On the free plan, upload the
+`site/` folder and the source bundle directly through the Pinata app, and serve
+the HTML entry point through another gateway. The current CIDs and gateways are
+recorded in `MIRRORS.md`.
+
 Keep the JWT secret. Do not put it in the repository or in a public shell
 history.
 
@@ -437,15 +443,18 @@ existed by the timestamp date; it does not prove authorship.
 ## 8. Permanence checklist
 
 - [ ] GitHub public repository with the source and `release/`
-- [ ] GitHub release `v1.0.1` with site/data zips + SHA256SUMS
+- [ ] GitHub release `v1.0.1` with site/data/source assets + SHA256SUMS
 - [ ] GitHub Pages site enabled and working
-- [ ] IPFS site directory CID pinned locally
+- [x] IPFS site directory CID pinned (Pinata)
+- [x] Source bundle CID pinned (Pinata)
 - [ ] The same CID pinned on at least two remote providers
 - [ ] Data artifacts pinned (`publish:pin`)
 - [ ] Filecoin deal or Arweave transaction for the site/archive
 - [ ] OpenTimestamps proof uploaded
 - [ ] Key fingerprint and manifest root in release notes/README
 - [ ] DNS TXT or `.well-known/corebible.json` anchor (if you own a domain)
+
+Current mirror CIDs and gateway URLs are recorded in [`MIRRORS.md`](MIRRORS.md).
 - [ ] Seed backed up offline (printed/encrypted)
 - [ ] Calendar reminder to re-check pins and re-verify every 3–6 months
 - [ ] Optional: DOI via Zenodo; Software Heritage archive

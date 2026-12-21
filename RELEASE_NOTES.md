@@ -42,6 +42,20 @@ rendererRoot  4453df870fd0cf018275ded5ec3dcc9dc4db024ae735851ccb040b91ab450e7b
 keyId         aff0101bca9b7ad18c568c745e7a64085be93d7bd100e575c51381da229405de
 ```
 
+## IPFS mirrors
+
+- Site directory CID:
+  `bafybeidfaejhsucxentsx2osdrht74rbmwcfvwgiuvpu72ztm4aa4wcvhm`
+  - https://bafybeidfaejhsucxentsx2osdrht74rbmwcfvwgiuvpu72ztm4aa4wcvhm.ipfs.inbrowser.link/
+  - https://ipfs.io/ipfs/bafybeidfaejhsucxentsx2osdrht74rbmwcfvwgiuvpu72ztm4aa4wcvhm/
+- Source bundle CID:
+  `bafybeifszlk6pojp2akvhzbqqibagoeqr6vmkak7u7hrd7dderlba7ijce`
+  - https://bronze-fashionable-marlin-982.mypinata.cloud/ipfs/bafybeifszlk6pojp2akvhzbqqibagoeqr6vmkak7u7hrd7dderlba7ijce
+  - SHA-256 `32b521659629164850c78b64a042385925aac8e962187e2d6969724d04ef1b1c`
+
+Pinata's Free gateway does not serve HTML; use one of the gateways above for
+the site. Full CID, gateway and verification details: `MIRRORS.md`.
+
 ## Sizes
 
 | Artifact | Bytes |

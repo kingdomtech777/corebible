@@ -6,6 +6,8 @@ An immutable, verifiable, compressed Bible archive that renders entirely in the 
 
 **Launching v1.0:** see [`LAUNCH.md`](LAUNCH.md) for the complete GitHub, IPFS, signing, permanence and verification steps. Current release notes: [`RELEASE_NOTES.md`](RELEASE_NOTES.md) (v1.0.1). For a network-free rebuild from pinned sources, see [`REBUILD.md`](REBUILD.md).
 
+**Mirrors:** [GitHub Pages](https://kingdomtech777.github.io/corebible/) · [IPFS site](https://bafybeidfaejhsucxentsx2osdrht74rbmwcfvwgiuvpu72ztm4aa4wcvhm.ipfs.inbrowser.link/) · [source bundle](https://bronze-fashionable-marlin-982.mypinata.cloud/ipfs/bafybeifszlk6pojp2akvhzbqqibagoeqr6vmkak7u7hrd7dderlba7ijce) — CIDs, gateways and checksums are in [`MIRRORS.md`](MIRRORS.md).
+
 ## The archive
 
 | Artifact | Size |
