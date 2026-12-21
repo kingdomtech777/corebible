@@ -97,9 +97,12 @@ cmp derived/lexicon.json ../corebible/data/build-bsb/lexicon.json
 
 ## Rebuilding the bundle
 
-The bundle is produced from a completed build:
+The bundle is produced from a completed build. The packaging tool landed just
+after the `v1.0.1` tag, so use `main` (or any commit after `aca88b5`) for this
+step; the offline rebuild above still uses the `v1.0.1` tag.
 
 ```bash
+git checkout main
 npm run fetch:bsb
 npm run extract
 npm run lexicon
@@ -110,7 +113,8 @@ npm run package:sources
 
 `npm run package:sources` verifies every pinned source hash, writes
 `corebible-sources-v1.0.1.zip`, and checks the resulting archive's internal
-`SHA256SUMS` before exiting.
+`SHA256SUMS` before exiting. Its output is deterministic for a fixed
+`--version` and `--date`.
 
 ## If an upstream source changes
 
