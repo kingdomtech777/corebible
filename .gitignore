@@ -12,6 +12,8 @@ data/build-bsb/
 __pycache__/
 *.pyc
 keys.demo/
+arweave-wallet*.json
+*.arweave-wallet.json
 corebible-v*.zip
 corebible-sources-v*.zip
 corebible-v*.bundle

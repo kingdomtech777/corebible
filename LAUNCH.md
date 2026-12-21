@@ -421,7 +421,8 @@ history.
   renew them.
 - **Arweave:** use ArDrive or another Arweave client to upload the site zip;
   record the transaction ID. Arweave is pay-once, but you still need to keep the
-  transaction ID and a gateway URL.
+  transaction ID and a gateway URL. See [`ARWEAVE.md`](ARWEAVE.md) for the
+  current Turbo CLI procedure and verification steps.
 - **Zenodo / Software Heritage:** connect the GitHub repository to Zenodo to
   mint a DOI for the release; submit the repository to Software Heritage for
   source-code preservation.
