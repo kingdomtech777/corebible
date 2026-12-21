@@ -38,12 +38,12 @@ CoreBible is a **verifiable archive of the Berean Standard Bible**:
 - It is not a full study-Bible app (no search, notes, maps or interlinear yet).
 - It is one BSB edition, not a manuscript collation.
 
-**Current v1.0 values**
+**Current v1.0.1 values**
 
 ```
-manifestRoot  a934631eb59d081de2f3f7033c6eb609ff1cf78cfbfa7c98140539e17bd6be34
+manifestRoot  f55bc70bb7164e9402beaedcb8041fd08132b377e3caa9fa085a52a8ce0261e3
 textRoot      d0430155d3028809a2e4f7334c8c228ea061709de2a7b674ad9f12618f738539
-rendererRoot  325369155b4bc504aa73375fa8b38086d91162798c4b33296934f177a7d3b7b0
+rendererRoot  4453df870fd0cf018275ded5ec3dcc9dc4db024ae735851ccb040b91ab450e7b
 keyId         aff0101bca9b7ad18c568c745e7a64085be93d7bd100e575c51381da229405de
 release date  2026-12-21
 ```
@@ -225,8 +225,8 @@ verify the `site/` files with a local tool.
 
 ## 5. Put it on GitHub as a public repository
 
-> This workspace is already a git repository with an initial `v1.0.0` commit and
-> tag. If you are using it directly, skip the `git init`/commit/tag commands
+> This workspace is already a git repository with a `v1.0.1` commit and tag.
+> If you are using it directly, skip the `git init`/commit/tag commands
 > below and start with the remote/auth steps. If you copied the files somewhere
 > else, initialize first.
 
@@ -242,11 +242,11 @@ gh auth login          # choose GitHub.com, HTTPS, browser login
 cd /home/mark/Projects/corebible
 git init -b main       # only if this is not already a git repo
 git add .
-git commit -m "CoreBible v1.0.0: BSB archive, signed release, client renderer"
+git commit -m "CoreBible v1.0.1: BSB archive, signed release, client renderer"
 
 gh repo create corebible --public --source=. --remote=origin --push
-git tag -a v1.0.0 -m "CoreBible v1.0.0"
-git push origin v1.0.0
+git tag -a v1.0.1 -m "CoreBible v1.0.1"
+git push origin v1.0.1
 ```
 
 ### Option B — git + GitHub website
@@ -262,12 +262,12 @@ git init -b main
 git config user.name "Your Name"
 git config user.email "you@example.com"
 git add .
-git commit -m "CoreBible v1.0.0: BSB archive, signed release, client renderer"
+git commit -m "CoreBible v1.0.1: BSB archive, signed release, client renderer"
 
 git remote add origin https://github.com/<YOUR_GITHUB_USERNAME>/corebible.git
 git push -u origin main
-git tag -a v1.0.0 -m "CoreBible v1.0.0"
-git push origin v1.0.0
+git tag -a v1.0.1 -m "CoreBible v1.0.1"
+git push origin v1.0.1
 ```
 
 When git asks for a password, GitHub requires a **personal access token**
@@ -300,24 +300,24 @@ npm test
 npm run verify
 npm run verify:release
 
-zip -r corebible-site-v1.0.0.zip site
-zip -r corebible-data-v1.0.0.zip dist
-sha256sum corebible-site-v1.0.0.zip corebible-data-v1.0.0.zip > SHA256SUMS
+zip -r corebible-site-v1.0.1.zip site
+zip -r corebible-data-v1.0.1.zip dist
+sha256sum corebible-site-v1.0.1.zip corebible-data-v1.0.1.zip > SHA256SUMS
 ```
 
 Create the release:
 
 ```bash
-gh release create v1.0.0 \
-  corebible-site-v1.0.0.zip \
-  corebible-data-v1.0.0.zip \
+gh release create v1.0.1 \
+  corebible-site-v1.0.1.zip \
+  corebible-data-v1.0.1.zip \
   SHA256SUMS \
   dist/manifest.json \
   dist/release.json \
   dist/release.txt \
   dist/seed.json \
   dist/seed.txt \
-  --title "CoreBible v1.0.0 — Berean Standard Bible" \
+  --title "CoreBible v1.0.1 — Berean Standard Bible" \
   --notes-file RELEASE_NOTES.md
 ```
 
@@ -408,7 +408,7 @@ history.
 ### 7.5 Filecoin and Arweave (stronger permanence)
 
 - **Filecoin:** use a storage provider or a service such as Storacha/web3.storage
-  or Lighthouse. Upload `corebible-site-v1.0.0.zip` or the `site/` folder;
+  or Lighthouse. Upload `corebible-site-v1.0.1.zip` or the `site/` folder;
   record the CID/deal ID in the release notes. Filecoin deals have a duration;
   renew them.
 - **Arweave:** use ArDrive or another Arweave client to upload the site zip;
@@ -435,7 +435,7 @@ existed by the timestamp date; it does not prove authorship.
 ## 8. Permanence checklist
 
 - [ ] GitHub public repository with the source and `release/`
-- [ ] GitHub release `v1.0.0` with site/data zips + SHA256SUMS
+- [ ] GitHub release `v1.0.1` with site/data zips + SHA256SUMS
 - [ ] GitHub Pages site enabled and working
 - [ ] IPFS site directory CID pinned locally
 - [ ] The same CID pinned on at least two remote providers
@@ -642,15 +642,15 @@ npm run verify:release
 
 # 2. Create the GitHub repo (after `gh auth login`)
 gh repo create corebible --public --source=. --remote=origin --push
-git push origin v1.0.0
+git push origin v1.0.1
 
 # 3. Create the release assets
-zip -r corebible-site-v1.0.0.zip site
-zip -r corebible-data-v1.0.0.zip dist
-sha256sum corebible-site-v1.0.0.zip corebible-data-v1.0.0.zip > SHA256SUMS
-gh release create v1.0.0 corebible-site-v1.0.0.zip corebible-data-v1.0.0.zip SHA256SUMS \
+zip -r corebible-site-v1.0.1.zip site
+zip -r corebible-data-v1.0.1.zip dist
+sha256sum corebible-site-v1.0.1.zip corebible-data-v1.0.1.zip > SHA256SUMS
+gh release create v1.0.1 corebible-site-v1.0.1.zip corebible-data-v1.0.1.zip SHA256SUMS \
   dist/manifest.json dist/release.json dist/release.txt dist/seed.json dist/seed.txt \
-  --title "CoreBible v1.0.0 — Berean Standard Bible" --notes-file RELEASE_NOTES.md
+  --title "CoreBible v1.0.1 — Berean Standard Bible" --notes-file RELEASE_NOTES.md
 
 # 4. IPFS (after installing/running Kubo)
 npm run publish:check

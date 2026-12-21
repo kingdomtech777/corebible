@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-title: CoreBible v1.0.0 — Berean Standard Bible
+title: CoreBible v1.0.1 — Berean Standard Bible
 message: If you use this archive, please cite the release and its roots.
 type: software
 authors:
   - name: CoreBible contributors
-version: 1.0.0
+version: 1.0.1
 date-released: 2026-12-21
 license: MIT
 repository-code: "https://github.com/kingdomtech777/corebible"

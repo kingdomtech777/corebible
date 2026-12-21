@@ -367,7 +367,7 @@ Canonical JSON with:
 | `renderer` | SHA-256 of every renderer/codec file |
 | `root` | manifest root |
 
-BSB: **53,694 bytes**, root `a934631e…`.
+BSB: **53,694 bytes**, root `f55bc70b…`.
 
 ### 10.2 Seed
 

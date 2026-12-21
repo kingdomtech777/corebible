@@ -13,9 +13,9 @@ comes from publishing the key fingerprint through an independent channel.
 {
   "spec": "corebible/release/1",
   "edition": "Berean Standard Bible",
-  "manifestRoot": "a934631e…",
+  "manifestRoot": "f55bc70b…",
   "textRoot": "d0430155…",
-  "rendererRoot": "32536915…",
+  "rendererRoot": "4453df87…",
   "dictionary": "14205f42…",
   "prior": "ad312c04…",
   "source": "428318b1…",
@@ -118,9 +118,9 @@ possible; they do not replace them.
 ## 6. Current demo release
 
 ```
-manifestRoot  a934631eb59d081de2f3f7033c6eb609ff1cf78cfbfa7c98140539e17bd6be34
+manifestRoot  f55bc70bb7164e9402beaedcb8041fd08132b377e3caa9fa085a52a8ce0261e3
 textRoot      d0430155d3028809a2e4f7334c8c228ea061709de2a7b674ad9f12618f738539
-rendererRoot  325369155b4bc504aa73375fa8b38086d91162798c4b33296934f177a7d3b7b0
+rendererRoot  4453df870fd0cf018275ded5ec3dcc9dc4db024ae735851ccb040b91ab450e7b
 keyId         aff0101bca9b7ad18c568c745e7a64085be93d7bd100e575c51381da229405de
 ```
 

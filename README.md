@@ -4,7 +4,7 @@ An immutable, verifiable, compressed Bible archive that renders entirely in the 
 
 **Core edition: Berean Standard Bible (BSB)** — public domain/CC0 worldwide, 66 books, 1,189 chapters, 31,086 verses. Strong's-tagged, content-addressed, and verified before a word is displayed. The KJV tooling is retained as a legacy build but is no longer the core.
 
-**Launching v1.0:** see [`LAUNCH.md`](LAUNCH.md) for the complete GitHub, IPFS, signing, permanence and verification steps. Release notes: [`RELEASE_NOTES.md`](RELEASE_NOTES.md).
+**Launching v1.0:** see [`LAUNCH.md`](LAUNCH.md) for the complete GitHub, IPFS, signing, permanence and verification steps. Current release notes: [`RELEASE_NOTES.md`](RELEASE_NOTES.md) (v1.0.1).
 
 ## The archive
 

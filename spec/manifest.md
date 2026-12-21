@@ -174,7 +174,7 @@ The raw codec is deliberate: the CID is a direct function of the file hash and d
 
 ```
 textRoot        d0430155d3028809a2e4f7334c8c228ea061709de2a7b674ad9f12618f738539
-manifest root   a934631eb59d081de2f3f7033c6eb609ff1cf78cfbfa7c98140539e17bd6be34
+manifest root   f55bc70bb7164e9402beaedcb8041fd08132b377e3caa9fa085a52a8ce0261e3
 manifest bytes  53694
 canonical sha   b6cd26c83f0d0e3293febdadd6db8057eb9a056c5d7bd5827d91f4b2fbfe1a64
 GEN leaf        9a09b970e2046cefada039d168eb1c4e7531821376271978e4774c556e24e6b8

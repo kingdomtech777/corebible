@@ -550,7 +550,7 @@ async function showBook(usfm, targetChapter = null) {
     updateUrlFromState();
     updateHashes(info);
     const ann = info.annotations ? " · annotations ✓" : "";
-    const signed = state.release ? " · signed" : " · unsigned";
+    const signed = state.release ? " · signed ✓" : " · unsigned";
     setStatus("ok", `Verified · ${state.editionLabel} · manifest ✓ · dictionary ✓ · ${usfm} ✓${ann}${signed}`);
   } catch (err) {
     showError(err);

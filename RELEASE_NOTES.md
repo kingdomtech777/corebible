@@ -1,9 +1,20 @@
-# CoreBible v1.0.0 — Berean Standard Bible
+# CoreBible v1.0.1 — Berean Standard Bible
 
 Released: 2026-12-21
 
 CoreBible v1.0 is a complete, content-addressed, verifiable BSB archive with a
 client-only browser renderer and a signed release.
+
+## Changes in v1.0.1
+
+- The renderer status line now shows `signed ✓`, matching the other verified
+  components. This is a display-only change: the release signature was already
+  verified before rendering in v1.0.0.
+- Bible data, dictionary and lexical layers are unchanged. `textRoot` is
+  identical to v1.0.0 (`d0430155…`); only the renderer hash, manifest root and
+  release signature changed.
+- v1.0.1 supersedes v1.0.0. The v1.0.0 tag and release remain available for
+  audit.
 
 ## What is included
 
@@ -21,9 +32,9 @@ client-only browser renderer and a signed release.
 ## Roots
 
 ```
-manifestRoot  a934631eb59d081de2f3f7033c6eb609ff1cf78cfbfa7c98140539e17bd6be34
+manifestRoot  f55bc70bb7164e9402beaedcb8041fd08132b377e3caa9fa085a52a8ce0261e3
 textRoot      d0430155d3028809a2e4f7334c8c228ea061709de2a7b674ad9f12618f738539
-rendererRoot  325369155b4bc504aa73375fa8b38086d91162798c4b33296934f177a7d3b7b0
+rendererRoot  4453df870fd0cf018275ded5ec3dcc9dc4db024ae735851ccb040b91ab450e7b
 keyId         aff0101bca9b7ad18c568c745e7a64085be93d7bd100e575c51381da229405de
 ```
 
@@ -39,7 +50,7 @@ keyId         aff0101bca9b7ad18c568c745e7a64085be93d7bd100e575c51381da229405de
 | 66 annotation layers (gzip) | 1,711,837 |
 | Lexicon, 13,760 entries (gzip) | 1,325,557 |
 | Full study archive | 3,983,219 |
-| Packaged site (153 files) | 4,108,179 |
+| Packaged site (153 files) | 4,108,183 |
 
 ## Verification
 
@@ -76,8 +87,8 @@ prior and the signed release. `npm test` runs 17 tests.
 
 ## Assets
 
-- `corebible-site-v1.0.0.zip` — self-contained static/IPFS site.
-- `corebible-data-v1.0.0.zip` — manifest, dictionary, prior, shards, layers,
+- `corebible-site-v1.0.1.zip` — self-contained static/IPFS site.
+- `corebible-data-v1.0.1.zip` — manifest, dictionary, prior, shards, layers,
   release and seed.
 - `manifest.json`, `release.json`, `release.txt`, `seed.json`, `seed.txt`.
 - `SHA256SUMS`.
